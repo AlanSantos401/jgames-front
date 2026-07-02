@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: #050B18;
+  --color-bg-secondary: #0A1120;
+  --color-card: #0F172A;
+
+  --color-primary: #008CFF;
+  --color-primary-hover: #0074D4;
+
+  --color-purple: #8B3DFF;
+  --color-cyan: #00D4FF;
+
+  --color-success: #22C55E;
+
+  --color-text: #F8FAFC;
+  --color-muted: #94A3B8;
+
+  --color-border: #1E293B;
+}
