@@ -1,12 +1,22 @@
 import { ChevronDown, Search, ShoppingCart, User } from 'lucide-react';
+import { useState } from "react";
 import { Link, useNavigate } from 'react-router-dom';
 import logo from '../assets/logo.png';
-import ThemeToggle from './ThemeToggle';
 import { useCart } from '../context/CartContext';
+import ThemeToggle from './ThemeToggle';
 
 export function Header() {
   const navigate = useNavigate()
   const { totalItems } = useCart()
+  const [search, setSearch] = useState("");
+
+function handleSearch(e) {
+    e.preventDefault();
+
+    if (!search.trim()) return;
+
+    navigate(`/search?q=${encodeURIComponent(search)}`);
+}
 
   return (
     <header className="w-full bg-white dark:bg-bg border-b border-primary/30">
@@ -24,41 +34,48 @@ export function Header() {
         </div>
 
         <div className="hidden md:flex md:w-[300px] lg:w-[600px]">
-          <input
-            type="text"
-            placeholder="Busque por produtos, categorias..."
-            className="
-              flex-1
-              h-11
-              px-4
-              bg-white
-              dark:bg-bg-secondary
-              border
-              border-primary
-              rounded-l-md
-              text-slate-900
-              dark:text-white
-              outline-none
-              placeholder:text-gray-400
-            "
-          />
-
-          <button
-            type="button"
-            className="
-              w-14
-              flex
-              items-center
-              cursor-pointer
-              justify-center
-              bg-primary
-              rounded-r-md
-              hover:bg-primary-hover
-              transition
-            "
+          <form
+            className="flex w-full"
+            onSubmit={handleSearch}
           >
-            <Search size={20} color="white" />
-          </button>
+            <input
+              type="text"
+              placeholder="Busque por produtos, categorias..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="
+        flex-1
+        h-11
+        px-4
+        bg-white
+        dark:bg-bg-secondary
+        border
+        border-primary
+        rounded-l-md
+        text-slate-900
+        dark:text-white
+        outline-none
+        placeholder:text-gray-400
+      "
+            />
+
+            <button
+              type="submit"
+              className="
+        w-14
+        flex
+        items-center
+        cursor-pointer
+        justify-center
+        bg-primary
+        rounded-r-md
+        hover:bg-primary-hover
+        transition
+      "
+            >
+              <Search size={20} color="white" />
+            </button>
+          </form>
         </div>
         <div className="flex items-center pt-2 md:pt-0 gap-4 lg:gap-10">
           <div className='hidden md:flex'>
@@ -91,7 +108,8 @@ export function Header() {
             </div>
           </div>
 
-          <div
+          <button
+          type='button'
             onClick={() => navigate("/carrinho")}
             className="relative flex items-center gap-3 cursor-pointer"
           >
@@ -128,7 +146,7 @@ export function Header() {
                 Carrinho
               </p>
             </div>
-          </div>
+          </button>
 
         </div>
       </div>

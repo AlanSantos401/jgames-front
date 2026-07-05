@@ -1,13 +1,16 @@
 import api from './api';
 
 
-export async function getProducts() {
-  const response = await api.get('/products');
+export async function getProducts(search = "") {
+  console.log("🌐 Request API search:", search);
 
-  console.log('Response:', response);
-  console.log('Response.data:', response.data);
+  const response = await api.get("/products", {
+    params: search ? { search } : {},
+  });
 
-  return response.data.products || response.data;
+  console.log("📡 Response API:", response.data);
+
+  return response.data;
 }
 
 export async function getProduct(id) {

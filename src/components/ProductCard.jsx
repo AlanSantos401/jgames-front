@@ -1,8 +1,8 @@
 import { Flame, Heart, ShoppingCart } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { formatCurrency } from "../utils/formatters.jsx";
 import { useCart } from "../context/CartContext.jsx";
+import { formatCurrency } from "../utils/formatters.jsx";
 
 export function ProductCard({
   products = [],

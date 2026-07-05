@@ -1,10 +1,11 @@
 import { Route, Routes } from 'react-router-dom';
 import Cadastrar from '../containers/Cadastrar';
+import Cart from '../containers/Cart';
 import CategoryPage from '../containers/CategoryPage';
 import Home from '../containers/Home';
 import Login from '../containers/Login';
 import ProductDetails from '../containers/ProductDetails';
-import Cart from '../containers/Cart';
+import Search from '../containers/Search';
 
 
 
@@ -17,6 +18,7 @@ function AppRoutes() {
       <Route path='/login' element={<Login />} />
       <Route path='/cadastrar' element={<Cadastrar />} />
       <Route path='/carrinho' element={<Cart />} />
+      <Route path="/search" element={<Search />} />
 
     </Routes>
 

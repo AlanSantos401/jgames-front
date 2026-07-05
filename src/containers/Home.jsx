@@ -7,22 +7,29 @@ import { Loading } from '../components/Loading';
 import ProductCard from '../components/ProductCard';
 import { useCategory } from '../hooks/useCategory';
 import { useProduct } from '../hooks/useProduct';
+import { useLocation } from "react-router-dom";
+import { useEffect } from 'react';
+import mascoteError from "../assets/error.png";
+import { useState } from 'react';
 
 
 function Home() {
   const { loading } = useCategory()
   const { products } = useProduct();
+  const location = useLocation();
 
 
+  const searchParams = new URLSearchParams(location.search);
 
   if (loading) {
     return <Loading />;
   }
 
 
+
   return (
-    <div
-      className="
+  <div
+    className="
       flex
       flex-col
       items-center
@@ -33,17 +40,35 @@ function Home() {
       transition-colors
       duration-300
     "
-    >
-      <Header />
+  >
+    <Header />
 
+    {products.length === 0 ? (
+      <div className="flex flex-1 flex-col items-center justify-center py-20">
+        <img
+          src={mascoteError}
+          alt="Mascote realizando manutenção no servidor"
+          className="w-100 mb-8"
+        />
 
-      <div className="flex justify-center mt-1 w-[90%]">
-        <Banners />
+        <h2 className="md:text-3xl font-bold text-primary mb-3">
+          🤖 Nosso técnico já está trabalhando!
+        </h2>
+
+        <p className="text-lg text-slate-600 dark:text-slate-300 text-center max-w-xl">
+          Estamos reconectando o servidor e carregando os produtos.
+          Em alguns instantes tudo estará funcionando novamente.
+        </p>
       </div>
+    ) : (
+      <>
+        <div className="flex justify-center mt-1 w-[90%]">
+          <Banners />
+        </div>
 
-      <Categories />
+        <Categories />
 
-      <section className="
+        <section className="
   w-[90%]
   grid
   grid-cols-1
@@ -100,15 +125,18 @@ function Home() {
         </div>
       </section>
 
-      <div className='flex w-full justify-center pt-10'>
-        <ProductCard
-          products={products}
-          loading={loading}
-        />
-      </div>
-      <Footer />
-    </div>
-  );
+        <div className="flex w-full justify-center pt-10">
+          <ProductCard
+            products={products}
+            loading={loading}
+          />
+        </div>
+      </>
+    )}
+
+    <Footer />
+  </div>
+);
 }
 
 export default Home;
